@@ -180,10 +180,10 @@ WhatsApp via CallMeBot (optional, currently not set up: the repository has no `C
 
 Two workflows and a Dependabot config:
 
-- [`.github/workflows/watch.yml`](../.github/workflows/watch.yml): the daily run. `cron: "17 23 * * *"` is 06:17 Asia/Saigon (cron is UTC), off the hour to avoid queue delays, plus a manual **Run workflow** button with optional `dry_run` and `only` inputs. The `scrape` job runs `go test ./...`, then `fujiwatch run`, then commits `data/` as `data: <date> [skip ci]` (only when it changed). The `site` job builds and deploys the history site.
+- [`.github/workflows/watch.yml`](../.github/workflows/watch.yml): the daily run. `cron: "17 19 * * *"` is 02:17 Asia/Saigon (cron is UTC), set early because GitHub starts it hours late (see below), plus a manual **Run workflow** button with optional `dry_run` and `only` inputs. The `scrape` job runs `go test ./...`, then `fujiwatch run`, then commits `data/` as `data: <date> [skip ci]` (only when it changed). The `site` job builds and deploys the history site. It tries the deploy up to three times (after 10 and 60 more seconds), because the uploaded artifact is sometimes not visible yet ("Found 0 artifact(s)", [actions/deploy-pages#451](https://github.com/actions/deploy-pages/issues/451)). Re-running the failed job by hand does not help: it uploads a second artifact with the same name. Start a new run instead.
 - [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): `go vet`, `go test -race`, `govulncheck` and `golangci-lint` (with all linters on, including `gosec`) on pushes and pull requests (data-only commits are ignored), and every Monday at 08:23 Asia/Saigon (`cron: "23 1 * * 1"`). The weekly run finds vulnerabilities published since the last push. `govulncheck` reports only vulnerable code the program can actually reach, in our modules and in the standard library; a standard-library finding means bumping the `go` line in `go.mod` to the Go release that fixes it. A failing scheduled run is emailed to whoever last changed the schedule.
 
-[`.github/dependabot.yml`](../.github/dependabot.yml) opens one pull request a week per kind of dependency (Go modules, the site's npm packages, the workflows' actions) when updates exist. It doesn't bump the `go` line in `go.mod`; do that by hand. Its security alerts and security updates are separate switches under repository → Settings → Advanced Security.
+[`.github/dependabot.yml`](../.github/dependabot.yml) opens one pull request a week per kind of dependency (Go modules, the site's npm packages, the workflows' actions) when updates exist. It doesn't bump the `go` line in `go.mod` or the `node-version` in the two workflows (Node 26, an LTS supported until April 2029); do those by hand. Its security alerts and security updates are separate switches under repository → Settings → Advanced Security.
 
 Actions are pinned to their current major versions (`actions/checkout@v7`, `actions/setup-go@v7`, …); Dependabot proposes new majors as they come out. `cmd/fujiwatch/workflow_test.go` checks the workflows against this section and executes their shell steps.
 
@@ -191,7 +191,7 @@ Actions are pinned to their current major versions (`actions/checkout@v7`, `acti
 
 **Things to know about GitHub Actions**
 
-- Scheduled runs can start late (minutes, sometimes longer) at busy times. Fine for a daily job.
+- Scheduled runs start late: usually 3 to 6 hours in November 2026, and 4 to 23 hours in the first half of December. Hence the 02:17 schedule, so a usual delay still ends in the morning.
 - In public repositories, scheduled workflows are disabled after 60 days without repository activity. The daily data commit should count as activity, but if the schedule ever stops, re-enable it in the Actions tab.
 - **Public vs private repo:** GitHub Pages on a private repository requires a paid plan. The repo is public: the watchlist and shop prices are not sensitive, and secrets stay secret either way.
 - Runners are US datacenter machines. If a shop blocks datacenter traffic (e.g. Cloudflare challenges), that shop's sources report `adapter_broken`, and we decide case by case.

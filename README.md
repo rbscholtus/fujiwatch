@@ -92,9 +92,7 @@ All done; each was committed with spec tests that pass (`go test ./...`).
 Still to do:
 
 - **Broken sources:** make the daily run fail when a source has been broken for several runs in a row. Now it only shows in the log and the email, and the run stays green (kyma's categories were broken from 2026-12-06 until the adapter was fixed on 2026-12-16).
-- **Late runs:** the 06:17 schedule has started about 4 to 23 hours late (December 2026). Try another time, or an external trigger.
-- **Site deploy:** retry it. It sometimes fails because the uploaded artifact is not found yet (4 of 40 runs); the data is saved, but the site stays a day behind.
-- **Node:** move CI from Node 22 to a newer LTS before its end of life in April 2027.
+- **Late runs:** GitHub started the daily run 4 to 23 hours late in December 2026. It was moved from 06:17 to 02:17 on 2026-12-16; if it is still too late by the end of the year, use an external trigger.
 - **Target prices:** set `target_vnd` and `target_used_vnd` per product.
 - **vjshop, Tamron 16-50mm (X):** add the product page once vjshop lists it.
 - **vjshop, XF18-55 (product 4898):** recheck the price. It is out of stock; its listing shows 8.890.000₫, but the product API has only `default: 0`, so the listing price may be stale.

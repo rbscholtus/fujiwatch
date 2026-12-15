@@ -2,7 +2,7 @@ name: watch
 
 on:
   schedule:
-    - cron: "17 23 * * *"     # 06:17 Asia/Saigon (cron is UTC); off-the-hour to avoid queue delays
+    - cron: "17 19 * * *"     # 02:17 Asia/Saigon (cron is UTC); early, as GitHub starts it hours late
   workflow_dispatch:           # manual "Run workflow" button
     inputs:
       dry_run:
@@ -75,7 +75,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy-retry.outputs.page_url || steps.deploy-last.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -90,7 +90,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
           cache-dependency-path: site/package-lock.json
 
@@ -104,5 +104,26 @@ jobs:
         with:
           path: site/dist
 
+      # The artifact just uploaded is sometimes not visible yet ("Found 0
+      # artifact(s)"), for up to a minute. Deploy up to three times, until
+      # https://github.com/actions/deploy-pages/issues/451 is fixed.
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before the second attempt
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 10
+
+      - id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before the last attempt
+        if: steps.deploy-retry.outcome == 'failure'
+        run: sleep 60
+
+      - id: deploy-last
+        if: steps.deploy-retry.outcome == 'failure'
         uses: actions/deploy-pages@v5

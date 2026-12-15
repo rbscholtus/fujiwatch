@@ -9,6 +9,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -76,8 +77,8 @@ func TestWatchWorkflowSchedule(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ict := at.In(time.FixedZone("ICT", 7*3600)); ict.Format("15:04") != "06:17" {
-		t.Errorf("cron runs at %s Vietnam time, want 06:17", ict.Format("15:04"))
+	if ict := at.In(time.FixedZone("ICT", 7*3600)); ict.Format("15:04") != "02:17" {
+		t.Errorf("cron runs at %s Vietnam time, want 02:17", ict.Format("15:04"))
 	}
 	if at.Minute() == 0 {
 		t.Error("cron should be off the hour to avoid queue delays")
@@ -103,6 +104,41 @@ func TestWatchWorkflowSchedule(t *testing.T) {
 	// Tests run before the real run, so a broken build never touches data.
 	if strings.Index(wf, "go test ./...") > strings.Index(wf, "go run ./cmd/fujiwatch") {
 		t.Error("go test must run before the watch run")
+	}
+}
+
+// The Pages deploy is tried three times; only the last failure fails the run.
+func TestWatchWorkflowDeployRetry(t *testing.T) {
+	wf := readWorkflow(t, "watch.yml")
+	var got []string
+	for step := range strings.SplitSeq(wf, "\n      - ") {
+		if !strings.Contains(step, "uses: actions/deploy-pages@") {
+			continue
+		}
+		id := regexp.MustCompile(`id: (\S+)`).FindStringSubmatch(step)
+		if id == nil {
+			t.Fatalf("deploy step without an id:\n%s", step)
+		}
+		if !strings.Contains(wf, "steps."+id[1]+".outputs.page_url") {
+			t.Errorf("the environment URL ignores attempt %s", id[1])
+		}
+		if strings.Contains(step, "continue-on-error: true") {
+			id[1] += " (may fail)"
+		}
+		got = append(got, id[1])
+	}
+	want := []string{"deploy (may fail)", "deploy-retry (may fail)", "deploy-last"}
+	if !slices.Equal(got, want) {
+		t.Errorf("deploy attempts = %q, want %q", got, want)
+	}
+}
+
+// CI builds the site with the same Node version as the real deploy.
+func TestWorkflowsSameNodeVersion(t *testing.T) {
+	re := regexp.MustCompile(`node-version: (\d+)`)
+	watch, ci := re.FindStringSubmatch(readWorkflow(t, "watch.yml")), re.FindStringSubmatch(readWorkflow(t, "ci.yml"))
+	if watch == nil || ci == nil || watch[1] != ci[1] {
+		t.Errorf("node-version: watch.yml %q, ci.yml %q; want the same", watch, ci)
 	}
 }
 
