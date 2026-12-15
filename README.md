@@ -18,6 +18,18 @@ A static price-history site, built with Svelte and published on GitHub Pages, sh
 
 ---
 
+## Quick start
+
+```bash
+go test ./...
+go run ./cmd/fujiwatch run --dry-run --no-notify --only vjshop   # fetch and diff one shop, write nothing
+go run ./cmd/fujiwatch match "Máy ảnh Fujifilm X-T5 | Chính hãng" # which product does a title match?
+```
+
+The real run happens on GitHub Actions; see [Usage: GitHub Actions](docs/usage.md#github-actions).
+
+---
+
 ## Goals and scope
 
 **Watched products** (`config/watchlist.yaml`)
@@ -59,18 +71,6 @@ Body products never match kits (a title with "kit", a focal length, "+ lens" or 
 | giangduydat | giangduydat.vn | Custom | CSS selectors; product pages list each unit as a schema.org Offer, categories for discovery only |
 
 **Out of scope:** Shopee, Lazada, Tiki, Chợ Tốt (scam risk), Facebook Marketplace and groups.
-
----
-
-## Quick start
-
-```bash
-go test ./...
-go run ./cmd/fujiwatch run --dry-run --no-notify --only vjshop   # fetch and diff one shop, write nothing
-go run ./cmd/fujiwatch match "Máy ảnh Fujifilm X-T5 | Chính hãng" # which product does a title match?
-```
-
-The real run happens on GitHub Actions; see [Usage: GitHub Actions](docs/usage.md#github-actions).
 
 ---
 
