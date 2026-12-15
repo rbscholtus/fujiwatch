@@ -444,35 +444,37 @@ func TestRunUnmatchedCardOfWatchedPage(t *testing.T) {
 	}
 }
 
-// kyma: the category page is followed by one POST for the remaining
-// products; offers on both are counted once.
-func TestRunFollowsPostPage(t *testing.T) {
-	const u = "https://kyma.vn/may-anh-fujifilm"
+// kyma: the category's next-page links are followed to the last page; an
+// offer that is on two pages is counted once.
+func TestRunFollowsNextLinks(t *testing.T) {
+	const u = "https://kyma.vn/may-anh-mirrorless-fujifilm"
 	cfg := testConfig(t)
 	cfg.Sources.Sources = []config.Source{{Shop: "kyma", Mode: config.ModeListing, Condition: config.ConditionAuto, URL: u}}
-	page := readFile(t, "kyma/may-anh-fujifilm.html")
-	first, err := adapters.Extract(adapters.ForShop("kyma"), u, page)
-	if err != nil {
-		t.Fatal(err)
-	}
-	more := url.Values{"categoryId": {"2123"}, "paging": {"0"}, "pageSize": {"300"}, "sortBy": {"3"}, "priceMin": {"590000"}, "priceMax": {"200500000"}}
-	// The response repeats one card from the first page and adds one.
-	resp := fmt.Sprintf(`{"list":%q,"paging":1,"remainingProducts":-404}`,
-		`<li><div class="item__product"><a class="item__name" href="`+strings.TrimPrefix(first[0].URL, "https://kyma.vn")+`"><h3>`+first[0].Title+`</h3></a><div class="item__price"><span>1,000,000</span></div></div></li>`+
-			`<li><div class="item__product"><a class="item__name" href="/may-anh-fujifilm-x-e5.html"><h3>Máy ảnh Fujifilm X-E5 (Body)</h3></a><div class="item__price"><span>33,990,000</span></div></div></li>`)
+	// Page 2 repeats the X-T50 of page 1, adds an X-T4 and links to page 3.
+	page2 := `<ul data-cat-grid>` +
+		`<li><a class="pcard" href="/may-anh-fujifilm-x-t50-body-den.html"><h3 class="pcard__name">Máy ảnh Fujifilm X-T50 (Body, Đen)</h3><span class="pcard__price"><strong class="price">33.900.000đ</strong></span></a></li>` +
+		`<li><a class="pcard" href="/may-anh-fujifilm-x-t4.html"><h3 class="pcard__name">Máy ảnh Fujifilm X-T4 (Body)</h3><span class="pcard__price"><strong class="price">30.000.000đ</strong></span></a></li></ul>` +
+		`<nav data-cat-pager><a href="/may-anh-mirrorless-fujifilm?trang=3" rel="next">›</a></nav>`
 	f := &fakeFetcher{bodies: map[string][]byte{
-		u: page,
-		"POST https://kyma.vn/Product/ShowMoreNextProCate " + more.Encode(): []byte(resp),
+		u:              readFile(t, "kyma/may-anh-mirrorless-fujifilm.html"),
+		u + "?trang=2": []byte(page2),
+		u + "?trang=3": readFile(t, "kyma/may-anh-mirrorless-fujifilm-trang-3.html"),
 	}}
 	rep, _, err := Run(t.Context(), cfg, state.New(), f, Options{Now: func() time.Time { return runTime }})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if sr := rep.Sources[0]; sr.Err != "" || sr.Offers != len(first)+1 {
-		t.Errorf("source = %+v, want %d offers", sr, len(first)+1)
+	if want := []string{u, u + "?trang=2", u + "?trang=3"}; !slices.Equal(f.gets, want) {
+		t.Errorf("gets = %v, want %v", f.gets, want)
 	}
-	if !slices.ContainsFunc(rep.Seen, func(o diff.Observation) bool { return o.Product == "x-e5" }) {
-		t.Error("X-E5 from the show-more response not matched")
+	// 30 + 1 new + 7, of which one (an X-E5 kit) is on page 1 too.
+	if sr := rep.Sources[0]; sr.Err != "" || sr.Offers != 37 {
+		t.Errorf("source = %+v, want 37 offers", sr)
+	}
+	for _, id := range []string{"x-t6", "x-t4", "x-t30-iii"} { // pages 1, 2, 3
+		if !slices.ContainsFunc(rep.Seen, func(o diff.Observation) bool { return o.Product == id }) {
+			t.Errorf("%s not matched", id)
+		}
 	}
 }
 
@@ -507,14 +509,14 @@ func TestRunProductVariants(t *testing.T) {
 // shop the first source still wins a URL that two sources find.
 func TestRunConfigOrder(t *testing.T) {
 	cfg := testConfig(t)
-	const vj1, vj2, kyma = "https://vjshop.vn/a", "https://vjshop.vn/b", "https://kyma.vn/may-anh-fujifilm"
+	const vj1, vj2, kyma = "https://vjshop.vn/a", "https://vjshop.vn/b", "https://kyma.vn/may-anh-mirrorless-fujifilm"
 	cfg.Sources.Sources = []config.Source{
 		{Shop: "vjshop", Mode: config.ModeListing, Condition: config.ConditionUsed, URL: vj1},
 		{Shop: "kyma", Mode: config.ModeListing, Condition: config.ConditionAuto, URL: kyma},
 		{Shop: "vjshop", Mode: config.ModeListing, Condition: config.ConditionNew, URL: vj2},
 	}
 	page := vjPage(1, 1, "Fujifilm X-T5 Body")
-	f := &fakeFetcher{bodies: map[string][]byte{vj1: page, vj2: page, kyma: readFile(t, "kyma/may-anh-fujifilm.html")}}
+	f := &fakeFetcher{bodies: map[string][]byte{vj1: page, vj2: page, kyma: readFile(t, "kyma/may-anh-mirrorless-fujifilm.html")}}
 	st := state.New()
 	rep, _, err := Run(t.Context(), cfg, st, f, Options{Now: func() time.Time { return runTime }})
 	if err != nil {

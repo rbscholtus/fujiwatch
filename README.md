@@ -50,7 +50,7 @@ Body products never match kits (a title with "kit", a focal length, "+ lens" or 
 |---|---|---|---|
 | xspace | fujifilm-xspace.vn | Haravan | `/products/<handle>.js` JSON |
 | vjshop | vjshop.vn | Next.js | `__NEXT_DATA__` (listings, every page), `api.vjshop.vn` (products) |
-| kyma | kyma.vn | Custom (ASP.NET) | CSS selectors on category pages, plus its POST "show more" endpoint |
+| kyma | kyma.vn | Custom (ASP.NET) | CSS selectors on category pages (every page), JSON-LD on product pages |
 | zshop | zshop.vn | CS-Cart | CSS selectors (category and product pages, every page) |
 | mayanhhoangto | mayanhhoangto.com | WooCommerce | Store API (every page) |
 | bncamera | bncamera.com | WooCommerce | Store API (every page) |

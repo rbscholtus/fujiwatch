@@ -336,64 +336,58 @@ func TestCSSNextPage(t *testing.T) {
 
 // ── kyma ─────────────────────────────────────────────────────────
 
-// A category page with remaining products leads to one POST for all of
-// them; the response's cards are extracted, and it ends the listing.
-func TestKymaShowMore(t *testing.T) {
-	k := NewKyma()
-	raw, err := os.ReadFile(filepath.Join(testdataDir, "kyma", "may-anh-fujifilm.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	next, err := k.NextPage(Page{URL: "https://kyma.vn/may-anh-fujifilm"}, raw)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if next.URL != "https://kyma.vn/Product/ShowMoreNextProCate" ||
-		next.Form.Encode() != "categoryId=2123&pageSize=300&paging=0&priceMax=200500000&priceMin=590000&sortBy=3" {
-		t.Fatalf("next = %+v", next)
-	}
-
-	resp := `{"list":"<li><div class=\"item__product is--s4\"><a class=\"item__name\" href=\"/may-anh-fujifilm-x-t5.html\"><h3>Máy ảnh Fujifilm X-T5 (Body)</h3></a>` +
-		`<div class=\"item__price\"><span>38,990,000 <i>đ</i></span><span class=\"is--sale\"><del>42,990,000</del></span></div></div></li>",` +
-		`"paging":1,"remainingProducts":-404}`
-	offers, err := Extract(k, "https://kyma.vn/may-anh-fujifilm", []byte(resp))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(offers) != 1 || offers[0].URL != "https://kyma.vn/may-anh-fujifilm-x-t5.html" ||
-		offers[0].Title != "Máy ảnh Fujifilm X-T5 (Body)" || offers[0].PriceVND != 38_990_000 {
-		t.Errorf("offers = %+v", offers)
-	}
-	if after, err := k.NextPage(next, []byte(resp)); err != nil || !after.IsZero() {
-		t.Errorf("after the show-more response: %+v, %v; want the end", after, err)
-	}
-
-	// A response that still reports remaining products is followed.
-	partial := `{"list":"","paging":2,"remainingProducts":36}`
-	if p, err := k.NextPage(next, []byte(partial)); err != nil || p.Form.Get("paging") != "2" || p.Form.Get("categoryId") != "2123" {
-		t.Errorf("partial response: next = %+v, %v", p, err)
-	}
-	if next.Form.Get("paging") != "0" {
-		t.Error("NextPage modified the current page's form")
+// A category page links to the next one; the last page (prev link only) ends
+// the listing.
+func TestKymaNextPage(t *testing.T) {
+	const list = "https://kyma.vn/may-anh-mirrorless-fujifilm"
+	for _, tc := range []struct{ file, url, want string }{
+		{"may-anh-mirrorless-fujifilm.html", list, list + "?trang=2"},
+		{"may-anh-mirrorless-fujifilm-trang-3.html", list + "?trang=3", ""},
+	} {
+		raw, err := os.ReadFile(filepath.Join(testdataDir, "kyma", tc.file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := paginator(t, "kyma").NextPage(Page{URL: tc.url}, raw)
+		if err != nil || got.URL != tc.want {
+			t.Errorf("%s: next = %q, %v; want %q", tc.file, got.URL, err, tc.want)
+		}
 	}
 }
 
 func TestKymaCategory(t *testing.T) {
-	offers := loadSnapshot(t, "kyma/may-anh-fujifilm.html")
-	if len(offers) < 20 {
-		t.Fatalf("only %d offers", len(offers))
+	offers := loadSnapshot(t, "kyma/may-anh-mirrorless-fujifilm.html")
+	if len(offers) != 30 {
+		t.Fatalf("%d offers, want 30", len(offers))
 	}
-	i := slices.IndexFunc(offers, func(o Offer) bool { return o.URL == "https://kyma.vn/may-anh-fujifilm-x-t5.html" })
+	i := slices.IndexFunc(offers, func(o Offer) bool { return o.URL == "https://kyma.vn/may-anh-fujifilm-x-t50-body-den.html" })
 	if i < 0 {
-		t.Fatal("X-T5 body (black) not found; relative links must resolve to absolute URLs")
+		t.Fatal("X-T50 body (black) not found; relative links must resolve to absolute URLs")
 	}
-	if o := offers[i]; o.Title != "Máy ảnh Fujifilm X-T5 (Body, Đen)" || o.PriceVND != 37_900_000 {
-		t.Errorf("X-T5 offer = %+v (want current price, not the struck-through one)", o)
+	if o := offers[i]; o.Title != "Máy ảnh Fujifilm X-T50 (Body, Đen)" || o.PriceVND != 33_900_000 {
+		t.Errorf("X-T50 offer = %+v (want current price, not the struck-through one)", o)
 	}
 	for _, o := range offers {
 		if o.PriceVND == 0 {
 			t.Errorf("%q: no price", o.Title)
 		}
+	}
+}
+
+// Cards outside the category grid (related products) must not stand in for
+// the product itself, which is read from the page's JSON-LD.
+func TestKymaProductPageIgnoresCards(t *testing.T) {
+	const page = "https://kyma.vn/fujifilm-x-t6.html"
+	html := `<html><script type="application/ld+json">{"@type":"Product","name":"Máy ảnh Fujifilm X-T6 (Body, Đen)",` +
+		`"offers":{"@type":"Offer","price":52990000,"availability":"https://schema.org/InStock"}}</script>` +
+		`<ul><li><a class="pcard" href="/may-anh-fujifilm-x-t5.html"><h3 class="pcard__name">Máy ảnh Fujifilm X-T5</h3>` +
+		`<span class="pcard__price"><strong class="price">36.490.000đ</strong></span></a></li></ul></html>`
+	offers, err := Extract(ForShop("kyma"), page, []byte(html))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(offers) != 1 || offers[0].PriceVND != 52_990_000 || offers[0].URL != page {
+		t.Errorf("offers = %+v, want the X-T6 only", offers)
 	}
 }
 

@@ -128,7 +128,16 @@ var registry = map[string]Adapter{
 	"mayanhhoangto": NewWooCommerce("mayanhhoangto"),
 
 	// Custom platforms (CSS selectors)
-	"kyma": NewKyma(), // CSS layouts + POST "show more" (kyma.go)
+	"kyma": NewCSS("kyma", // category pages; product pages are JSON-LD (generic)
+		Layout{
+			Name:  "category",
+			Card:  "ul[data-cat-grid] > li", // not a.pcard alone: those may appear on other pages
+			Title: ".pcard__name",
+			Link:  "a.pcard",
+			Price: ".pcard__price .price",           // the <s> next to it is the old price
+			Next:  `[data-cat-pager] a[rel="next"]`, // ?trang=N, 30 per page
+		},
+	),
 	"zshop": NewCSS("zshop", // CS-Cart
 		Layout{
 			Name:   "product page",

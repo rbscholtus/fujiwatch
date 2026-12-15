@@ -153,11 +153,11 @@ sources:
     condition: used
     url: https://x-camera.vn/san-pham/do-cu/
 
-  # ── kyma: category pages show 30 items; the adapter loads the rest with
-  #    one POST to the page's "Xem thêm" (show more) endpoint. Categories
-  #    show no stock and drop sold-out products, so the watched products'
-  #    own pages (JSON-LD with availability; colours are ?product-id=)
-  #    come first: they win the shared URL and report out/back in stock.
+  # ── kyma: category pages show 30 items and link to the next page
+  #    (?trang=N), which the adapter follows. Categories show no stock and
+  #    drop sold-out products, so the watched products' own pages (JSON-LD
+  #    with availability; colours are ?product-id=) come first: they win
+  #    the shared URL and report out/back in stock.
   - shop: kyma
     mode: product
     product: x-t5

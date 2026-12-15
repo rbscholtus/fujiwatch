@@ -60,7 +60,6 @@ fujiwatch/
 │   │   ├── generic.go           # JSON-LD / Open Graph / microdata extraction
 │   │   ├── css.go               # selector-driven adapter (Layout)
 │   │   ├── haravan.go           # xspace
-│   │   ├── kyma.go              # CSS layouts + POST "show more"
 │   │   ├── vjshop.go
 │   │   └── woocommerce.go       # Store API shops
 │   ├── match/                   # title normalisation, product matching, condition detection
@@ -110,7 +109,7 @@ Optional interfaces an adapter can implement:
 | Interface | Purpose | Used by |
 |---|---|---|
 | `URLRewriter` | `FetchURL(pageURL, mode)`: fetch something other than the configured page, e.g. a JSON endpoint behind a product page. | xspace (`.js`), vjshop (product API), WooCommerce (Store API) |
-| `Paginator` | `NextPage(cur Page, raw)`: the next request, or the zero `Page`. A `Page` is a GET of `URL`, or with `Form` set a POST (a "load more" endpoint); `State` is an opaque note the adapter reads back when that page is `cur`. The runner follows up to 20 pages, in listing and product mode. | vjshop (`?page=N`), WooCommerce (`&page=N`, and variations in between), kyma (POST), CSS layouts with `Next` (zshop, giangduydat) |
+| `Paginator` | `NextPage(cur Page, raw)`: the next request, or the zero `Page`. A `Page` is a GET of `URL`, or with `Form` set a POST (a "load more" endpoint); `State` is an opaque note the adapter reads back when that page is `cur`. The runner follows up to 20 pages, in listing and product mode. | vjshop (`?page=N`), WooCommerce (`&page=N`, and variations in between), bncamera flash sales (POST), CSS layouts with `Next` (kyma, zshop, giangduydat) |
 | `ListingCounter` | `ListingTotal(raw)`: the item count the page states, so an empty listing (the last used lens sold) is not mistaken for a broken page. | vjshop |
 | `clockSetter` | Use the run's time instead of the wall clock (sale windows). | vjshop |
 
@@ -119,7 +118,7 @@ Optional interfaces an adapter can implement:
 **Kinds of adapters** (registry in `internal/adapters/adapter.go`):
 
 - **Platform adapters** read an API or embedded JSON: Haravan, vjshop, WooCommerce.
-- **CSS layouts** for shops without structured data: `Layout{Name, Marker, Card, Title, Link, Price, Stock, Next}`. The first layout whose marker matches and that yields offers wins; a comma-separated selector inside a card is a priority order; `Next` selects the link to the next listing page. If no layout matches, the generic extractor gets a try. kyma wraps its layouts in `kyma.go` to add its POST "show more".
+- **CSS layouts** for shops without structured data: `Layout{Name, Marker, Card, Title, Link, Price, Stock, Next}`. The first layout whose marker matches and that yields offers wins; a comma-separated selector inside a card is a priority order; `Next` selects the link to the next listing page. If no layout matches, the generic extractor gets a try.
 - **Generic** (`generic.go`), for shops without an adapter and as a fallback: JSON-LD (`Product` / `ItemList` → `offers.price`, `offers.availability`), then Open Graph (`og:price:amount`, `product:availability`), then microdata (`itemprop="price"`).
 
 JSON bodies are never parsed as HTML: API responses embed product descriptions whose markup can overflow the HTML parser.
@@ -232,7 +231,7 @@ type Notifier interface {
 ## Being a polite scraper
 
 - One request at a time per host, with a 3 s delay (`delay_ms`); about 100 page requests per day in total (most at giangduydat and vjshop, about 25 each), plus one `robots.txt` per host. Hosts are fetched concurrently, each at that pace.
-- `fetch.Client.PostForm` exists for read-only "load more" endpoints (kyma); it shares `Get`'s delay, retries and robots.txt check.
+- `fetch.Client.PostForm` exists for read-only "load more" endpoints (bncamera flash sales); it shares `Get`'s delay, retries and robots.txt check.
 - A descriptive User-Agent: `fujiwatch/0.1 (personal price watcher; +https://github.com/rbscholtus/fujiwatch)`.
 - `robots.txt` is respected: a disallowed URL is never fetched, and the source reports `adapter_broken`.
 - Timeouts (20 s) and at most 2 retries with backoff. A failure in one shop never aborts the run.
