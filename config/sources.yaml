@@ -200,6 +200,16 @@ sources:
 
   - shop: kyma
     mode: product
+    product: x-t6
+    url: https://kyma.vn/fujifilm-x-t6.html
+
+  - shop: kyma
+    mode: product
+    product: x-t6
+    url: https://kyma.vn/fujifilm-x-t6.html?product-id=217263
+
+  - shop: kyma
+    mode: product
     product: x-e5
     url: https://kyma.vn/may-anh-fujifilm-x-e5-body-den.html
 

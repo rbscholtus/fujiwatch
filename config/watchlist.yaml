@@ -70,7 +70,7 @@ products:
     patterns: ['\bx-t30[ -]?(iii|3|mark ?(iii|3))\b']
     exclude: *kit
 
-  # Announced; expected in the coming months. Must not match a later X-T60.
+  # Launched 2026-12-03. Must not match a later X-T60.
   - id: x-t6
     name: "Fujifilm X-T6"
     kind: body

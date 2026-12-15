@@ -30,7 +30,7 @@ A static price-history site, built with Svelte and published on GitHub Pages, sh
 | `x-t50` | Fujifilm X-T50 body | new + used |
 | `x-t30-ii` | Fujifilm X-T30 II body | new + used; kept apart from X-T30 and X-T30 III |
 | `x-t30-iii` | Fujifilm X-T30 III body | new + used; kept apart from X-T30 and X-T30 II |
-| `x-t6` | Fujifilm X-T6 body | new + used; expected soon, not in shops yet |
+| `x-t6` | Fujifilm X-T6 body | new + used; launched 2026-12-03 |
 | `x-e5` | Fujifilm X-E5 body | new + used |
 | `xf10-24-i` | XF10-24mm F4 R OIS (Mark I) | tracked separately from Mark II (different prices) |
 | `xf10-24-ii` | XF10-24mm F4 R OIS WR (Mark II) | Mark II is the WR version |
@@ -89,17 +89,26 @@ All done; each was committed with spec tests that pass (`go test ./...`).
 
 ## Open items
 
-- [x] Collect the product, category and used-section URLs per shop for the watched products (see [shop notes](docs/shops.md)).
-- [x] Repo visibility: **public** (GitHub Pages works on the free plan).
-- [x] Verify the platform per shop.
-- [x] Body-only products exclude kits ("X-T5 + Lens XF 16-50mm"), so kit prices don't mix into the body's history (`kit_excludes` in `config/watchlist.yaml`).
-- [x] Price-drop threshold: alert on a drop of at least 10% or 2.000.000₫ (`min_drop_pct: 10`, `min_drop_vnd: 2000000`), measured from the last alerted price, so small drops add up; every price is still recorded in the history.
-- [x] Multi-page listings are followed (vjshop, WooCommerce, kyma, zshop, giangduydat). mayanh24h: robots.txt allows page 1 only.
-- [x] bncamera flash sales: watched products in upcoming flash-sale slots (next 3 days) are a `flash_sale` alert, by email and instant alert; the 2-hour price is not recorded as a regular price.
-- [x] `price_published` alert: an offer listed without a price (the X-T6 pre-orders before its 2026-12-03 launch) gets an instant alert when a price first appears.
-- [ ] Set target prices (`target_vnd`, `target_used_vnd`) per product.
-- [ ] vjshop: add the Tamron 16-50mm (X) product page once vjshop lists it.
-- [ ] vjshop: recheck the XF18-55 (product 4898). It is out of stock; its listing shows 8.890.000₫, but the product API has only `default: 0`, so the listing price may be stale.
+Still to do:
+
+- **Broken sources:** make the daily run fail when a source has been broken for several runs in a row. Now it only shows in the log and the email, and the run stays green (kyma's categories were broken from 2026-12-06 until the adapter was fixed on 2026-12-16).
+- **Late runs:** the 06:17 schedule has started about 4 to 23 hours late (December 2026). Try another time, or an external trigger.
+- **Site deploy:** retry it. It sometimes fails because the uploaded artifact is not found yet (4 of 40 runs); the data is saved, but the site stays a day behind.
+- **Node:** move CI from Node 22 to a newer LTS before its end of life in April 2027.
+- **Target prices:** set `target_vnd` and `target_used_vnd` per product.
+- **vjshop, Tamron 16-50mm (X):** add the product page once vjshop lists it.
+- **vjshop, XF18-55 (product 4898):** recheck the price. It is out of stock; its listing shows 8.890.000₫, but the product API has only `default: 0`, so the listing price may be stale.
+
+## Decisions
+
+Settled, and how it works now:
+
+- **Repository:** public, so GitHub Pages works on the free plan.
+- **Kits:** body products exclude kits ("X-T5 + Lens XF 16-50mm"), so kit prices don't mix into the body's history (`kit_excludes` in `config/watchlist.yaml`).
+- **Price drops:** alert on a drop of at least 10% or 2.000.000₫ (`min_drop_pct: 10`, `min_drop_vnd: 2000000`), measured from the last alerted price, so small drops add up. Every price is still recorded in the history.
+- **First price:** an offer listed without a price gets an instant `price_published` alert when a price first appears.
+- **Flash sales (bncamera):** a watched product in a flash-sale slot in the next 3 days is a `flash_sale` alert, by email and instant alert. The 2-hour price is not recorded as a regular price.
+- **Multi-page listings:** every page is read (vjshop, WooCommerce, kyma, zshop, giangduydat), except at mayanh24h, where robots.txt allows page 1 only.
 
 ## License
 
