@@ -49,6 +49,10 @@ The real run happens on GitHub Actions; see [Usage: GitHub Actions](docs/usage.m
 | `xf16-55` | XF16-55mm F2.8 R LM WR (Mark I) | tracked separately from the WR II |
 | `xf16-55-ii` | XF16-55mm F2.8 R LM WR II | the 2025 model |
 | `xf18-55` | XF18-55mm F2.8-4 R LM OIS | reject Canon / Nikon / Sony 18-55 kit zooms |
+| `xf55-200` | XF55-200mm F3.5-4.8 R LM OIS | reject Canon / Nikon / Sony 55-200 zooms |
+| `xf70-300` | XF70-300mm F4-5.6 R LM OIS WR | reject other brands' 70-300 zooms (Tamron, Sigma, Canon, Nikon, Sony) |
+| `xc50-230-i` | XC50-230mm F4.5-6.7 OIS (Mark I) | tracked separately from Mark II |
+| `xc50-230-ii` | XC50-230mm F4.5-6.7 OIS II | a title without "II" counts as Mark I |
 | `tamron-16-50` | Tamron 16-50mm F2.8 Di III VXD | **X-mount only**; reject Sony E / Nikon Z / Canon RF variants |
 | `tamron-17-70` | Tamron 17-70mm F2.8 Di III-A VC RXD | **X-mount only**; reject Sony E / Nikon Z / Canon RF versions and kits |
 | `sigma-10-18` | Sigma 10-18mm F2.8 DC DN Contemporary | X-mount; dual-mount listings ("for Fujifilm/Sony") count |

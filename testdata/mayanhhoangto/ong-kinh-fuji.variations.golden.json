@@ -29,7 +29,7 @@
     "title": "FUJIFILM XC 50-230mm f/4.5-6.7 OIS II cũ – mới (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 9500000,
     "in_stock": true,
-    "condition": "used"
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -52,7 +52,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujifilm-23-f2-xach-tay/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "FUJIFILM XF 23mm f/2 R WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 10900000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -83,14 +84,16 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujinon-15-45mm-xach-tay/?attribute_pa_hinh-thuc=hang-moi",
     "title": "FUJIFILM XC 15-45mm f/3.5-5.6 OIS PZ (Mới) (Phân loại: Hàng mới)",
     "price_vnd": 3300000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujifilm-xf-55-200mm-f-3-5-4-8-r-lm-ois-lens-xach-tay-cu-fullbox/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "FUJIFILM XF 55-200mm f/3.5-4.8 R LM OIS (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 14000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -129,7 +132,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujifilm-35mm-f-1-4-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "Ống kính FUJIFILM XF 35mm f/1.4 R (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 14000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -200,14 +204,16 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujifilm-50-140mm-f-2-8-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "FUJIFILM XF 50-140mm f/2.8 R LM OIS WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 35000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujifilm-35mm-f-2-r-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "FUJIFILM XF 35mm f/2 R WR (Black/Silver) Chính hãng (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 9000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -223,7 +229,7 @@
     "title": "Ống kính FUJIFILM XF 23mm f/2 R WR (Black/Silver) Cũ – Mới Chính hãng (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 11000000,
     "in_stock": true,
-    "condition": "used"
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -238,7 +244,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/fujifilm-xf-50mm-f-2-new/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "FUJIFILM XF 50mm f/2 R WR (Black/Silver) | Fujifilm 50 f2 (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 9500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -288,7 +295,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-16-80mm-f-4-r-ois-wr/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "ỐNG KÍNH FUJIFILM XF 16-80mm f/4 R OIS WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 12000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -303,7 +311,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-16-80mm-f-4-r-ois-wr/?attribute_pa_hinh-thuc=hang-moi-nhap-khau",
     "title": "ỐNG KÍNH FUJIFILM XF 16-80mm f/4 R OIS WR (Phân loại: Hàng mới nhập khẩu)",
     "price_vnd": 11500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -332,7 +341,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-viltrox-33mm-f-1-4-xf-for-fujifilm-hang-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "ỐNG KÍNH VILTROX 33MM F/1.4 XF FOR FUJIFILM HÀNG CHÍNH HÃNG (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 5000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -347,7 +357,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-tamron-sigma-tokina-viltrox/ong-kinh-viltrox-23mm-f-1-4-xf-for-fujifilm-hang-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-100",
     "title": "ỐNG KÍNH VILTROX 23MM F/1.4 XF FOR FUJIFILM ĐỜI 2 (Phân loại: Hàng mới 100%)",
     "price_vnd": 5000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -362,14 +373,16 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-viltrox-af-56mm-f-1-4-stm-for-fujifilm/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "VILTROX AF 56MM F/1.4 STM FOR FUJIFILM HÀNG CHÍNH HÃNG (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 5000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-27mm-f2-8-ii-r-wr/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính Fujifilm XF 27mm F2.8 R WR (27 2.8 WR – Mới) (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 11300000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -400,7 +413,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-gf-80mm-f-1-7-r-wr/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính FUJIFILM GF 80mm f/1.7 R WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 46000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -437,7 +451,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-sony/ong-kinh-tamron-11-20mm-f-2-8-di-iii-a-rxd-for-sony-e/?attribute_pa_hinh-thuc=len-cho-sony-moi-chinh-hang",
     "title": "Ống kính Tamron 11-20mm f/2.8 Di III-A RXD for Sony E/ Fuji/ RF (Phân loại: Len cho Sony Mới chính hãng)",
     "price_vnd": 13500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -458,7 +473,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-23mm-f-1-4-r-lm-wr-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "Ống kính FUJIFILM XF 23mm f/1.4 R LM WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 18500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -532,7 +548,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-33mm-f-1-4-r/?attribute_pa_hinh-thuc=hang-moi-nhap-khau",
     "title": "FUJIFILM XF 33mm f/1.4 R LM WR Mới | Fuji 33mm 1.4 (Phân loại: Hàng mới nhập khẩu)",
     "price_vnd": 19000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -554,7 +571,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-tamron-sigma-tokina-viltrox/ong-kinh-viltrox-af-13mm-f-1-4-xf-for-fuji-moi/?attribute_pa_hinh-thuc=hang-moi-100",
     "title": "Ống kính Viltrox AF 13mm f/1.4 XF for FUJI Mới (Phân loại: Hàng mới 100%)",
     "price_vnd": 8650000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -569,7 +587,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-tamron-sigma-tokina-viltrox/ong-kinh-tamron-17-70mm-f-2-8-di-iii-a-vc-rxd-for-fuji-moi/?attribute_pa_hinh-thuc=hang-moi-nhap-khau",
     "title": "Ống kính Tamron 17-70mm f/2.8 Di III-A VC RXD for Fuji (Phân loại: Hàng mới nhập khẩu)",
     "price_vnd": 14000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -584,14 +603,16 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-tamron-sigma-tokina-viltrox/ong-kinh-tamron-17-70mm-f-2-8-di-iii-a-vc-rxd-for-fuji-moi/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "Ống kính Tamron 17-70mm f/2.8 Di III-A VC RXD for Fuji (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 15500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-18mm-f-1-4-r-lm-wr/?attribute_pa_hinh-thuc=hang-moi-xach-tay",
     "title": "Ống kính FUJIFILM XF 18mm f/1.4 R LM WR (Phân loại: Hàng mới xách tay)",
     "price_vnd": 19500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -606,14 +627,16 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-18mm-f-1-4-r-lm-wr/?attribute_pa_hinh-thuc=hang-moi-chinh-ha%25cc%2583ng",
     "title": "Ống kính FUJIFILM XF 18mm f/1.4 R LM WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 21000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-sony/ong-kinh-samyang-12mm-f-2-0-af-for-fujifilm-x-cu-gia-tot/?attribute_pa_hinh-thuc=hang-moi",
     "title": "Ống kính Samyang 12mm f/2.0 AF for FUJIFILM/SONY (samyang 12 f2) (Phân loại: Hàng mới)",
     "price_vnd": 5500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -628,7 +651,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-56mm-f-1-2-r-wr-gia-tot/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính FUJIFILM XF 56mm f/1.2 R WR Giá tốt (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 22500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -651,7 +675,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-tamron-sigma-tokina-viltrox/ong-kinh-viltrox-75mm-f-1-2-af-for-fujifilm-x-gia-tot/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính Viltrox 75mm f/1.2 AF for Fujifilm X/ Sony E (75 1.2 – MỚI) (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 11500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -666,14 +691,16 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-10-24mm-f-4-r-ois-wr-hang-moi-nhap-khau/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "ỐNG KÍNH FUJIFILM 10-24mm f/4 R OIS WR (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 22500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-10-24mm-f-4-r-ois-wr-hang-moi-nhap-khau/?attribute_pa_hinh-thuc=hang-moi-nhap-khau",
     "title": "ỐNG KÍNH FUJIFILM 10-24mm f/4 R OIS WR (Phân loại: Hàng mới nhập khẩu)",
     "price_vnd": 17000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -696,7 +723,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-150-600mm-f-5-6-8-r-lm-ois-wr-moi-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính Fujifilm XF 150-600mm F/5.6 – 8 R LM OIS WR (150 600 – MỚI) (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 40000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -732,7 +760,8 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-tamron-sigma-tokina-viltrox/ong-kinh-viltrox-af-27mm-f-1-2-stm-ed-if-for-fuji-x-27-1-2-chinh-hang/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính Viltrox AF 27mm f/1.2 STM ED IF for Fuji X (27 1.2 – Mới) (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 11500000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   },
   {
     "shop": "mayanhhoangto",
@@ -747,6 +776,7 @@
     "url": "https://mayanhhoangto.com/ong-kinh/ong-kinh-fuji/ong-kinh-fujifilm-xf-18-120mm-f-4-lm-pz-wr-18-120-moi-xach-tay/?attribute_pa_hinh-thuc=hang-moi-chinh-hang",
     "title": "Ống kính Fujifilm XF 18-120mm F/4 LM PZ WR (18 120 – MỚI) (Phân loại: Hàng mới chính hãng)",
     "price_vnd": 19000000,
-    "in_stock": true
+    "in_stock": true,
+    "condition": "new"
   }
 ]

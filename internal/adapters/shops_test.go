@@ -137,7 +137,7 @@ func TestWooVariations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(vo) != 3 ||
-		vo[0].Title != "Máy ảnh FUJIFILM X-E5 BODY (Phân loại: Hàng mới chính hãng)" || vo[0].Condition != "" || vo[0].PriceVND != 33_000_000 ||
+		vo[0].Title != "Máy ảnh FUJIFILM X-E5 BODY (Phân loại: Hàng mới chính hãng)" || vo[0].Condition != match.ConditionNew || vo[0].PriceVND != 33_000_000 ||
 		vo[1].Condition != match.ConditionUsed || vo[2].Condition != match.ConditionUsed ||
 		vo[0].URL == vo[1].URL {
 		t.Errorf("variation offers = %+v", vo)
@@ -168,6 +168,23 @@ func TestUsedVariation(t *testing.T) {
 	} {
 		if got := usedVariation(label); got != want {
 			t.Errorf("usedVariation(%q) = %v, want %v", label, got, want)
+		}
+	}
+}
+
+func TestVariationCondition(t *testing.T) {
+	const mixed = "Fujifilm XC 50-230mm f/4.5-6.7 OIS II cũ – mới"
+	for _, tt := range []struct{ label, title, want string }{
+		{"Phân loại: Hàng mới chính hãng", mixed, match.ConditionNew},
+		{"Phân loại: Hàng mới 100%", mixed, match.ConditionNew},
+		{"Phân loại: Hàng đẹp", mixed, match.ConditionUsed},
+		{"Phân loại: Mới 98%", "Fujifilm X-T4", match.ConditionUsed}, // a used grade
+		{"Phân loại: Cũ hoạt động tốt", "Fujifilm X-T4", match.ConditionUsed},
+		{"Màu sắc: Black", "Fujifilm X-T4 cũ", match.ConditionUsed}, // the label doesn't tell
+		{"Màu sắc: Black", "Fujifilm X-T4", ""},
+	} {
+		if got := variationCondition(tt.label, tt.title); got != tt.want {
+			t.Errorf("variationCondition(%q, %q) = %q, want %q", tt.label, tt.title, got, tt.want)
 		}
 	}
 }

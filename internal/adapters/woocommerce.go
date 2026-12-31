@@ -155,9 +155,7 @@ func (w WooCommerce) Extract(pageURL string, doc *goquery.Document, raw []byte) 
 			if v := strings.TrimSpace(html.UnescapeString(p.Variation)); v != "" {
 				o.Title += " (" + v + ")"
 			}
-			if usedVariation(p.Variation) || match.DetectCondition(o.Title, "") == match.ConditionUsed {
-				o.Condition = match.ConditionUsed
-			}
+			o.Condition = variationCondition(p.Variation, o.Title)
 		}
 		if o.URL == "" {
 			o.URL = pageURL
@@ -216,6 +214,23 @@ func (w WooCommerce) NextPage(cur Page, raw []byte) (Page, error) {
 	vq := url.Values{"type": {"variation"}, "parent": {strings.Join(parents, ",")}, "per_page": {"100"}}
 	v := url.URL{Scheme: u.Scheme, Host: u.Host, Path: u.Path, RawQuery: vq.Encode()}
 	return Page{URL: v.String(), State: following}, nil
+}
+
+// variationCondition returns a variation's condition, or "" if neither its
+// label nor its title tells. The label comes first: mayanhhoangto has "cũ"
+// (used) in product names and URLs whose variations are both new and used
+// ("… OIS II cũ – mới (Phân loại: Hàng mới chính hãng)" is new).
+func variationCondition(label, title string) string {
+	label = html.UnescapeString(label)
+	switch {
+	case usedVariation(label), match.DetectCondition(label, "") == match.ConditionUsed:
+		return match.ConditionUsed
+	case variationNewRe.MatchString(match.Normalize(label)):
+		return match.ConditionNew
+	case match.DetectCondition(title, "") == match.ConditionUsed:
+		return match.ConditionUsed
+	}
+	return ""
 }
 
 // usedVariation reports whether a variation label is a used grade. Besides

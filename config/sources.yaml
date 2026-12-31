@@ -42,6 +42,21 @@ sources:
 
   - shop: xspace
     mode: product
+    product: xf55-200
+    url: https://fujifilm-xspace.vn/products/fujinon-xf55-200mmf3-5-4-8-r
+
+  - shop: xspace
+    mode: product
+    product: xf70-300
+    url: https://fujifilm-xspace.vn/products/fujinon-xf70-300mmf4-5-6-r-lm-ois-wr
+
+  - shop: xspace
+    mode: product
+    product: xc50-230-ii
+    url: https://fujifilm-xspace.vn/products/fujinon-xc50-230mmf4-5-6-7-ois
+
+  - shop: xspace
+    mode: product
     product: x-t5
     url: https://fujifilm-xspace.vn/products/fujifilm-x-t5
 
@@ -230,6 +245,26 @@ sources:
 
   - shop: kyma
     mode: product
+    product: xf55-200
+    url: https://kyma.vn/fujinon-xf55200mmf3548-r-lm-ois.html
+
+  - shop: kyma
+    mode: product
+    product: xf70-300
+    url: https://kyma.vn/ong-kinh-fujifilm-fujinon-xf-70-300mm-f4-5-6-r-lm-ois-wr.html
+
+  - shop: kyma
+    mode: product
+    product: xc50-230-ii
+    url: https://kyma.vn/fujifilm-xc-50230mm-f4567-ois.html
+
+  - shop: kyma
+    mode: product
+    product: xc50-230-ii
+    url: https://kyma.vn/ong-kinh-fujifilm-fujinon-xc-50-230mm-f45-67-ois-ii-bac.html
+
+  - shop: kyma
+    mode: product
     product: sigma-10-18
     url: https://kyma.vn/ong-kinh-sigma-10-18mm-f28-dc-dn-contemporary-for-fujifilm-x.html
 
@@ -404,6 +439,49 @@ sources:
 
   - shop: mayanh24h
     mode: product
+    product: xf55-200
+    url: https://mayanh24h.com/fujifilm-xf-55-200mm-f-3-5-4-8-r-lm-ois.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xf55-200
+    condition: used
+    url: https://mayanh24h.com/fujifilm-55-200-ois-cu.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xf70-300
+    url: https://mayanh24h.com/fujifilm-xf-70-300mm.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xf70-300
+    condition: used
+    url: https://mayanh24h.com/fujifilm-xf-70-300mm-cu.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xc50-230-ii
+    url: https://mayanh24h.com/fujifilm-xc-50-230mm-mark-ii.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xc50-230-ii
+    url: https://mayanh24h.com/fujifilm-xc-50-230mm-f4-5-6-7-ois.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xc50-230-ii
+    url: https://mayanh24h.com/fujifilm-xc-50-230mm-f4-5-6-7-ois-mau-bac.html
+
+  - shop: mayanh24h
+    mode: product
+    product: xc50-230-ii
+    condition: used
+    url: https://mayanh24h.com/fujifilm-xc-50-230mm.html
+
+  - shop: mayanh24h
+    mode: product
     product: sigma-10-18
     url: https://mayanh24h.com/sigma-10-18mm-dc-dn-fujifilm.html
 
@@ -469,6 +547,18 @@ sources:
   - shop: giangduydat
     mode: listing
     url: https://giangduydat.vn/fujifilm-xf-18-55mm-f28-4-r-lm-ois
+
+  - shop: giangduydat
+    mode: listing
+    url: https://giangduydat.vn/fujifilm-xf-55-200mm-f35-48r-lm-ois
+
+  - shop: giangduydat
+    mode: listing
+    url: https://giangduydat.vn/fujifilm-xf-70-300mm-f4-56-ois
+
+  - shop: giangduydat
+    mode: listing
+    url: https://giangduydat.vn/fujifilm-xc-50-230mm-f45-67-ois-ii
 
   - shop: giangduydat
     mode: listing

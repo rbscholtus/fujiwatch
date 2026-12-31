@@ -174,6 +174,29 @@ func TestMatchWatchlist(t *testing.T) {
 		{"Sony E 18-55mm F3.5-5.6 OSS cho Fujifilm? (nhầm)", ""}, // other brand
 		{"Fujifilm XC 15-45mm F3.5-5.6 OIS PZ", ""},
 
+		// Telezooms: real titles from the shops.
+		{"Ống kính Fujifilm XF 70-300mm f/4-5.6 R LM OIS WR | Chính hãng", "xf70-300"},
+		{"Fujifilm XF 70-300mm f/4-5.6 OIS", "xf70-300"},
+		{"Ống kính Fujifilm XF 70-300mm F/4-5.6 R LM WR (70 300 – Mới, Chính hãng) (Phân loại: Hàng Đẹp)", "xf70-300"},
+		{"Ống kính Fujinon XF70-300mm F4-5.6 R LM OIS WR", "xf70-300"},
+		{"Tamron 70-300mm f/4.5-6.3 Di III RXD for Sony E (Chính hãng)", ""},
+		{"Tamron 70-300mm f/4.5-6.3 Di III RXD", ""},
+		{"Sigma 70-300mm f/4-5.6 APO DG Macro for Nikon/Canon", ""},
+		{"Máy ảnh Fujifilm X-T5 + Lens XF 70-300mm f/4-5.6 R LM OIS WR", ""}, // kit
+		{"Ống kính Fujifilm (Fujinon) XF 55-200mm F3.5-4.8 R LM OIS", "xf55-200"},
+		{"Fujifilm XF 55-200mm f/3.5-4.8 R LM OIS - Likenew 95%", "xf55-200"},
+		{"Ống kính Fujinon XF55-200mm F3.5-4.8 R", "xf55-200"},
+		{"Nikon AF-S DX 55-200mm f/4-5.6G VR", ""},
+		{"Canon EF 55-200mm f/4.5-5.6 II USM", ""},
+		// XC50-230 Mark I vs Mark II
+		{"Fujifilm XC 50-230mm f/4.5-6.7 OIS (Chính hãng)", "xc50-230-i"},
+		{"Fujifilm XC 50-230mm f/4.5-6.7 OIS (Đen) - Likenew 98%", "xc50-230-i"},
+		{"Fujifilm XC 50-230mm f/4.5-6.7 OIS II (Chính hãng)", "xc50-230-ii"},
+		{"Ống kính Fujinon XC50-230mm F4.5-6.7 II", "xc50-230-ii"},
+		{"Ống kính Fujifilm (Fujinon) XC 50-230mm F4.5-6.7 OIS II/ Đen", "xc50-230-ii"},
+		{"Fujifilm XC 50-230mm f/4.5-6.7 OIS II cũ – mới (Phân loại: Hàng đẹp)", "xc50-230-ii"},
+		{"Fujifilm X-A3 + XC 50-230mm f/4.5-6.7 OIS II", ""}, // kit
+
 		// Lens kits: a lens product never takes a body-plus-lens price.
 		{"Fujifilm X-T5 + Tamron 16-50mm F2.8 Di III VXD", ""},
 		{"Combo Fujifilm X-T4 + Fujinon XF10-24mm F4 R OIS WR", ""},

@@ -143,6 +143,40 @@ products:
     require_any: ['\bxf ?18-55', 'fujinon', 'fuji']
     exclude: ['canon', '\bef-?s\b', 'nikon', '\bdx\b', 'sony', 'pentax', '\bmk ?x\b', '\bt2\.9\b', '\bx-(t|s|h|e|m|a|pro)\d']
 
+  # Telezooms. Canon, Nikon, Sony, Sigma and Tamron also make 70-300 and/or
+  # 55-200 zooms (Tamron's 70-300 only for Sony E and Nikon Z), so:
+  # Fujifilm/XF required, other brands and body-plus-lens kits excluded.
+  - id: xf55-200
+    name: "XF55-200mm F3.5-4.8 R LM OIS"
+    kind: lens
+    patterns: ['(^|\D)55-200(\D|$)']
+    require_any: ['\bxf ?55-200', 'fujinon', 'fuji']
+    exclude: &tele_excludes ['canon', '\bef(-?s)?\b', 'nikon', 'nikkor', '\bdx\b', 'sony', '\bfe\b', 'tamron', 'sigma', 'olympus', 'pentax', '\bx-(t|s|h|e|m|a|pro)\d']
+
+  - id: xf70-300
+    name: "XF70-300mm F4-5.6 R LM OIS WR"
+    kind: lens
+    patterns: ['(^|\D)70-300(\D|$)']
+    require_any: ['\bxf ?70-300', 'fujinon', 'fuji']
+    exclude: *tele_excludes
+
+  # Mark I and II have the same optics but separate listings and prices. A
+  # title without "II" is the Mark I.
+  - id: xc50-230-i
+    name: "XC50-230mm F4.5-6.7 OIS (I)"
+    kind: lens
+    patterns: ['(^|\D)50-230(\D|$)']
+    require_any: ['\bxc ?50-230', 'fujinon', 'fuji']
+    exclude: ['\bii\b', 'mark ?(ii|2)\b', '\bx-(t|s|h|e|m|a|pro)\d']
+
+  - id: xc50-230-ii
+    name: "XC50-230mm F4.5-6.7 OIS II"
+    kind: lens
+    patterns: ['(^|\D)50-230(\D|$)']
+    require_any: ['\bxc ?50-230', 'fujinon', 'fuji']
+    require_all: ['\bii\b|mark ?(ii|2)\b']
+    exclude: *body
+
   # Sigma lenses are made for X, Sony E and L mount. Shops often list one
   # product for several mounts ("for Sony E/Fujifilm"), so instead of
   # excluding other brands, a Fujifilm / X-mount mention is required.
